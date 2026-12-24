@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>AWS CloudFront Demo</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <div class="container">
+        <h1>AWS CloudFront Demo</h1>
+        <p>Static website hosted in private S3</p>
+
+        <h2 id="version">Loading...</h2>
+    </div>
+
+    <script>
+        fetch("version.json")
+            .then(response => response.json())
+            .then(data => {
+                document.getElementById("version").textContent =
+                    "Application version: " + data.version;
+            });
+    </script>
+
+</body>
+</html>
